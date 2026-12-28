@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bangladesh Super Market - APK Download</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:sans-serif;background:#0b1020;color:#eef2ff;line-height:1.6}
+  main{max-width:600px;margin:auto;padding:16px}
+  .banner{background:linear-gradient(135deg,#006a4e,#0f2f3a 60%,#f42a41);border-radius:20px;padding:40px 16px;text-align:center}
+  .banner div{font-size:60px}
+  h1{font-size:28px;line-height:1.3}
+  h2{font-size:20px;margin-bottom:8px;color:#34d399}
+  .card{background:#151c33;border-radius:16px;padding:18px;margin-top:16px}
+  .btn{display:block;margin-top:16px;padding:16px;border-radius:50px;background:#22c55e;color:#04130a;font-size:20px;font-weight:bold;text-align:center;text-decoration:none}
+  .row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #263052}
+  img{max-width:100%;border-radius:14px}
+  #bannerImg{display:none;margin-bottom:16px}
+  #shots{display:none}
+  #list{display:flex;gap:10px;overflow-x:auto}
+  #list img{height:200px;max-width:none}
+  footer{text-align:center;padding:24px 0;color:#94a3b8;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+  <img id="bannerImg" alt="Game Banner">
+  <header class="banner">
+    <div>🛒</div>
+    <h1>Bangladesh Super Market</h1>
+    <p>3D সুপারমার্কেট সিমুলেশন গেম</p>
+  </header>
+
+  <a class="btn" href="Bangladesh%20Super%20Market(1).apk" download>⬇ Download APK (11.83 MB)</a>
+
+  <section class="card">
+    <h2>গেম সম্পর্কে</h2>
+    <p>Bangladesh Super Market হলো Android ফোনের জন্য তৈরি একটি 3D সুপারমার্কেট সিমুলেশন গেম। ডাউনলোড করে খেলে দেখুন!</p>
+  </section>
+
+  <section class="card" id="shots">
+    <h2>Screenshots</h2>
+    <div id="list"></div>
+  </section>
+
+  <section class="card">
+    <h2>গেমের তথ্য</h2>
+    <div class="row"><span>প্ল্যাটফর্ম</span><b>Android</b></div>
+    <div class="row"><span>ধরন</span><b>3D Simulation</b></div>
+    <div class="row"><span>সাইজ</span><b>11.83 MB</b></div>
+    <div class="row"><span>Developer</span><b>Rihat eStudio</b></div>
+  </section>
+
+  <section class="card">
+    <h2>কীভাবে Install করবেন</h2>
+    <p>১. Download বাটনে চাপ দিন।<br>
+    ২. ডাউনলোড শেষ হলে APK ফাইলটি খুলুন।<br>
+    ৩. ফোন অনুমতি চাইলে এই ফাইলের জন্য Install অনুমতি দিন।</p>
+  </section>
+
+  <footer>© Rihat eStudio</footer>
+</main>
+<script>
+  // banner.jpg ও screenshot ফাইল আপলোড করলে নিজে থেকেই দেখা যাবে
+  const banner = document.getElementById('bannerImg');
+  banner.onload = () => banner.style.display = 'block';
+  banner.src = 'banner.jpg';
+
+  for (let i = 1; i <= 3; i++) {
+    const img = new Image();
+    img.alt = 'Screenshot ' + i;
+    img.onload = () => {
+      document.getElementById('list').appendChild(img);
+      document.getElementById('shots').style.display = 'block';
+    };
+    img.src = 'screenshot' + i + '.jpg';
+  }
+</script>
+</body>
+</html>

@@ -14,11 +14,10 @@
   h2{font-size:20px;margin-bottom:8px;color:#34d399}
   .card{background:#151c33;border-radius:16px;padding:18px;margin-top:16px}
   .btn{display:block;margin-top:16px;padding:16px;border-radius:50px;background:#22c55e;color:#04130a;font-size:20px;font-weight:bold;text-align:center;text-decoration:none}
-  .row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #263052;overflow-wrap:anywhere}
-  .row a{color:#34d399;font-weight:bold;white-space:nowrap}
+  .row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #263052}
   img{max-width:100%;border-radius:14px}
   #bannerImg{display:none;margin-bottom:16px}
-  #shots,#more{display:none}
+  #shots{display:none}
   #list{display:flex;gap:10px;overflow-x:auto}
   #list img{height:200px;max-width:none}
   footer{text-align:center;padding:24px 0;color:#94a3b8;font-size:14px}
@@ -33,12 +32,7 @@
     <p>3D সুপারমার্কেট সিমুলেশন গেম</p>
   </header>
 
-  <a class="btn" href="Bangladesh%20Super%20Market(1).apk" download>⬇ Download APK (<span class="size">11.83 MB</span>)</a>
-
-  <section class="card" id="more">
-    <h2>নতুন ও অন্যান্য ফাইল</h2>
-    <div id="files"></div>
-  </section>
+  <a class="btn" id="dl" href="https://github.com/mdrihat96767-lang/Bangladesh-Super-Market-APK/releases/latest/download/Bangladesh.Super.Market.1.apk">⬇ Download APK (<span class="size">17.23 MB</span>)</a>
 
   <section class="card">
     <h2>গেম সম্পর্কে</h2>
@@ -54,8 +48,9 @@
     <h2>গেমের তথ্য</h2>
     <div class="row"><span>প্ল্যাটফর্ম</span><b>Android</b></div>
     <div class="row"><span>ধরন</span><b>3D Simulation</b></div>
-    <div class="row"><span>সাইজ</span><b class="size">11.83 MB</b></div>
+    <div class="row"><span>সাইজ</span><b class="size">17.23 MB</b></div>
     <div class="row"><span>Developer</span><b>Rihat eStudio</b></div>
+    <div class="row"><span>মোট ডাউনলোড</span><b id="count">—</b></div>
   </section>
 
   <section class="card">
@@ -68,29 +63,21 @@
   <footer>© Rihat eStudio</footer>
 </main>
 <script>
-  const MAIN = 'Bangladesh Super Market(1).apk';
-  const mb = bytes => (bytes / 1048576).toFixed(2) + ' MB';
+  const isApk = a => a.name.toLowerCase().endsWith('.apk');
 
-  fetch('https://api.github.com/repos/mdrihat96767-lang/Bangladesh-Super-Market-APK/contents/')
+  fetch('https://api.github.com/repos/mdrihat96767-lang/Bangladesh-Super-Market-APK/releases?per_page=100')
     .then(r => r.ok ? r.json() : Promise.reject())
-    .then(files => {
-      files.filter(f => f.name.toLowerCase().endsWith('.apk')).forEach(f => {
-        if (f.name === MAIN) {
-          document.querySelectorAll('.size').forEach(e => e.textContent = mb(f.size));
-          return;
-        }
-        const row = document.createElement('div');
-        row.className = 'row';
-        const name = document.createElement('span');
-        name.textContent = f.name + ' (' + mb(f.size) + ')';
-        const link = document.createElement('a');
-        link.href = encodeURIComponent(f.name);
-        link.download = f.name;
-        link.textContent = '⬇ Download';
-        row.append(name, link);
-        document.getElementById('files').appendChild(row);
-        document.getElementById('more').style.display = 'block';
-      });
+    .then(releases => {
+      const live = releases.filter(r => !r.draft);
+      const total = live.flatMap(r => r.assets).filter(isApk)
+        .reduce((sum, a) => sum + a.download_count, 0);
+      document.getElementById('count').textContent = total.toLocaleString('bn-BD');
+
+      const newest = live.find(r => !r.prerelease && r.assets.some(isApk));
+      if (!newest) return;
+      const apk = newest.assets.find(isApk);
+      document.getElementById('dl').href = apk.browser_download_url;
+      document.querySelectorAll('.size').forEach(e => e.textContent = (apk.size / 1048576).toFixed(2) + ' MB');
     })
     .catch(() => {});
 
